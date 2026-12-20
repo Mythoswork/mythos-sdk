@@ -63,12 +63,13 @@ const config = {
           customCss: [
             // Self-hosted via @fontsource — no runtime Google Fonts request.
             // Latin subsets only; the docs are English-only today.
-            require.resolve('@fontsource/inter/latin-400.css'),
-            require.resolve('@fontsource/inter/latin-500.css'),
-            require.resolve('@fontsource/inter/latin-600.css'),
-            require.resolve('@fontsource/space-grotesk/latin-500.css'),
-            require.resolve('@fontsource/space-grotesk/latin-600.css'),
-            require.resolve('@fontsource/space-grotesk/latin-700.css'),
+            // Raleway: headings and UI. Merriweather: reading text.
+            require.resolve('@fontsource/raleway/latin-500.css'),
+            require.resolve('@fontsource/raleway/latin-600.css'),
+            require.resolve('@fontsource/raleway/latin-700.css'),
+            require.resolve('@fontsource/merriweather/latin-400.css'),
+            require.resolve('@fontsource/merriweather/latin-400-italic.css'),
+            require.resolve('@fontsource/merriweather/latin-700.css'),
             require.resolve('@fontsource-variable/jetbrains-mono/wght.css'),
             require.resolve('./src/css/custom.css'),
           ],
@@ -83,8 +84,9 @@ const config = {
     // than left pointing at a non-Mythos image.
 
     colorMode: {
-      defaultMode: 'dark',
-      respectPrefersColorScheme: false,
+      // Same as the product: follow the system setting until the visitor picks.
+      defaultMode: 'light',
+      respectPrefersColorScheme: true,
     },
 
     navbar: {
@@ -92,7 +94,6 @@ const config = {
       logo: {
         alt: 'Mythos',
         src: 'img/mythos-wordmark.png',
-        srcDark: 'img/mythos-wordmark-white.png',
         href: '/',
       },
       items: [
