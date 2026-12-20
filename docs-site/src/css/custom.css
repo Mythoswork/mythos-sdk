@@ -32,51 +32,47 @@
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Light-mode primary is intentionally darker than the brand token. The
-     product's orange (oklch(0.7788 0.17265 66.5653)) is a dark-surface accent;
-     used as link colour on white it lands around 2.1:1 and fails WCAG AA.
-     This ramp keeps the hue and drops lightness until body-text contrast
-     passes. Dark mode below uses the brand value unmodified. */
-  --ifm-color-primary: oklch(0.62 0.16 55);
-  --ifm-color-primary-dark: oklch(0.58 0.16 54);
-  --ifm-color-primary-darker: oklch(0.55 0.15 53);
-  --ifm-color-primary-darkest: oklch(0.48 0.13 52);
-  --ifm-color-primary-light: oklch(0.67 0.16 57);
-  --ifm-color-primary-lighter: oklch(0.71 0.17 58);
-  --ifm-color-primary-lightest: oklch(0.78 0.16 62);
+  /* Infima's primary drives links, the active TOC entry and hover rules. The
+     brand orange (--accent) is a fill colour only: on white it is 2.4:1. Links
+     use --selected-icon, as the product's link button does (AA in both themes). */
+  --ifm-color-primary: var(--selected-icon);
+  --ifm-color-primary-dark: color-mix(in oklch, var(--selected-icon) 90%, black);
+  --ifm-color-primary-darker: color-mix(in oklch, var(--selected-icon) 85%, black);
+  --ifm-color-primary-darkest: color-mix(in oklch, var(--selected-icon) 75%, black);
+  --ifm-color-primary-light: color-mix(in oklch, var(--selected-icon) 90%, white);
+  --ifm-color-primary-lighter: color-mix(in oklch, var(--selected-icon) 85%, white);
+  --ifm-color-primary-lightest: color-mix(in oklch, var(--selected-icon) 75%, white);
 
   --ifm-background-color: var(--background);
   --ifm-background-surface-color: var(--card);
-  --ifm-font-color-base: var(--foreground);
-  --ifm-heading-color: var(--foreground);
+  --ifm-font-color-base: var(--text);
+  --ifm-heading-color: var(--text);
 
-  --ifm-navbar-background-color: var(--sidebar);
-  --ifm-navbar-link-color: var(--muted-foreground);
-  --ifm-navbar-link-hover-color: var(--foreground);
+  --ifm-navbar-background-color: var(--bg);
+  --ifm-navbar-link-color: var(--text-muted);
+  --ifm-navbar-link-hover-color: var(--text);
 
-  --ifm-footer-background-color: var(--sidebar);
+  --ifm-footer-background-color: var(--surface-subtle);
 
-  --ifm-menu-color: var(--muted-foreground);
-  --ifm-menu-color-active: var(--primary);
-  --ifm-menu-color-background-active: var(--sidebar-accent);
-  --ifm-menu-color-background-hover: var(--sidebar-accent);
+  --ifm-menu-color: var(--text-muted);
+  --ifm-menu-color-active: var(--text);
+  --ifm-menu-color-background-active: var(--selected);
+  --ifm-menu-color-background-hover: var(--neutral-tint);
 
   --ifm-toc-border-color: var(--border);
   --ifm-hr-border-color: var(--border);
   --ifm-table-border-color: var(--border);
   --ifm-blockquote-border-color: var(--border);
 
-  --ifm-code-background: var(--muted);
+  --ifm-code-background: var(--neutral-tint);
   --ifm-code-font-size: 87.5%;
-  --ifm-code-border-radius: var(--radius-sm);
+  --ifm-code-border-radius: var(--radius-xs);
 
-  /* Headings use Space Grotesk to match frontend-main's `font-space` utility
-     (globals.css: --font-space: var(--font-space-grotesk), sans-serif),
-     which is the product's primary display face across nav, headings and
-     buttons. Body copy stays on Inter for paragraph readability. */
-  --ifm-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --ifm-heading-font-family: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --ifm-font-family-monospace: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  /* Raleway for headings and every UI label; Merriweather for reading text
+     (.markdown prose, below). Same split as the product. */
+  --ifm-font-family-base: var(--font-head);
+  --ifm-heading-font-family: var(--font-head);
+  --ifm-font-family-monospace: var(--font-mono);
 
   /* Figma measures ~14.6px body text against Infima's 16px default. Setting
      the root size rescales every rem-based Infima value at once, which keeps
@@ -84,11 +80,13 @@
   --ifm-font-size-base: 15px;
   --ifm-line-height-base: 1.7;
 
-  --ifm-h1-font-size: 2.9rem;
-  --ifm-h2-font-size: 1.85rem;
-  --ifm-h3-font-size: 1.35rem;
+  /* Design system type scale: hero-title 42/46, section 28/35, card-title. */
+  --ifm-h1-font-size: 42px;
+  --ifm-h2-font-size: 28px;
+  --ifm-h3-font-size: 20px;
+  --ifm-heading-font-weight: 700;
 
-  --ifm-global-radius: var(--radius);
+  --ifm-global-radius: var(--radius-control);
 
   /* Measured off the Figma frame at 1423px:
      256 rail | 87 gutter | 766 content | 101 gutter | 183 toc | 30 edge.
@@ -115,21 +113,11 @@
      align to. */
   --mythos-toc-marker-gutter: 0.8rem;
 
-  --docusaurus-highlighted-code-line-bg: oklch(0 0 0 / 8%);
+  --docusaurus-highlighted-code-line-bg: var(--neutral-tint);
 }
 
 [data-theme='dark'] {
-  /* Dark mode is the product's native surface, so the brand orange is used
-     as-is here. */
-  --ifm-color-primary: oklch(0.76 0.19 58);
-  --ifm-color-primary-dark: oklch(0.71 0.19 57);
-  --ifm-color-primary-darker: oklch(0.68 0.19 55);
-  --ifm-color-primary-darkest: oklch(0.6 0.17 54);
-  --ifm-color-primary-light: oklch(0.81 0.17 60);
-  --ifm-color-primary-lighter: oklch(0.85 0.15 62);
-  --ifm-color-primary-lightest: oklch(0.9 0.11 66);
-
-  --docusaurus-highlighted-code-line-bg: oklch(1 0 0 / 10%);
+  --docusaurus-highlighted-code-line-bg: var(--inverse-tint);
 }
 
 /* Gutter tiers. Kept next to the tokens they override rather than beside the
@@ -171,20 +159,37 @@ html {
 }
 
 body {
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
 }
 
-/* The Figma splits the shell into a darker sidebar rail against a lighter
-   content column. Infima paints both from --ifm-background-color, so the
-   sidebar and navbar are re-pointed at the dedicated --sidebar token. */
+/* Reading text in Merriweather (design system `body`: 14/24). Headings,
+   tables and every control stay on Raleway. */
+.markdown p,
+.markdown li,
+.markdown blockquote {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 26px;
+}
+
+/* Inline code: a quiet chip, no hard border. */
+.markdown :not(pre) > code {
+  border: none;
+  padding: 0.1rem 0.35rem;
+}
+
+.markdown strong {
+  font-weight: 700;
+}
+
+/* Rail and bar sit on the page ground with a 1px line, like the Studio sidebar. */
 .theme-doc-sidebar-container {
-  background-color: var(--sidebar);
-  border-right: 1px solid var(--sidebar-border) !important;
+  background-color: var(--bg);
+  border-right: 1px solid var(--line) !important;
 }
 
 .navbar {
-  border-bottom: 1px solid var(--sidebar-border);
+  border-bottom: 1px solid var(--line);
   box-shadow: none;
 }
 
@@ -192,9 +197,9 @@ body {
 .navbar-cta {
   background-color: var(--primary);
   color: var(--primary-foreground) !important;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   padding: 0.3rem 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.86rem;
 }
 
@@ -221,19 +226,20 @@ body {
 }
 
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
-  font-size: 0.66rem;
+  font-size: 11px;
+  line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--muted-foreground);
-  padding: 0.5rem 0.5rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0.75rem;
 }
 
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:hover,
 .theme-doc-sidebar-item-category-level-1
   > .menu__list-item-collapsible
   > .menu__link.menu__link--active {
-  color: var(--foreground);
+  color: var(--text);
   background: transparent;
 }
 
@@ -241,32 +247,36 @@ body {
   margin-top: 0.6rem;
 }
 
-/* Nested pages: the Figma marks the current page with an orange rule on the
-   leading edge and orange label, over a transparent row — Infima's default is
-   a filled pill with no rule. */
+/* Pages: the design system NavItem, scaled down for a long list. Idle rows
+   are muted; the current page gets the selected tint, a 1px inset
+   selected-line ring and a bold label. No orange text. */
 .menu__list .menu__list {
-  padding-left: 0.35rem;
+  padding-left: 0;
 }
 
 .menu__list .menu__list .menu__link {
-  font-size: 0.86rem;
-  font-weight: 400;
-  padding: 0.34rem 0.6rem;
-  border-left: 2px solid transparent;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
 }
 
 .menu__list .menu__list .menu__link:hover {
-  background: var(--sidebar-accent);
-  color: var(--foreground);
+  background: var(--neutral-tint);
+  color: var(--text);
 }
 
-.menu__list .menu__list .menu__link--active {
-  background: transparent;
-  border-left-color: var(--primary);
-  color: var(--primary);
-  font-weight: 500;
+.menu__list .menu__list .menu__link--active,
+.menu__list .menu__list .menu__link--active:hover {
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--selected-line);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.menu__list .menu__list .menu__list-item + .menu__list-item {
+  margin-top: 2px;
 }
 
 .menu__caret::before,
@@ -293,7 +303,7 @@ body {
 --------------------------------------------------------------------------- */
 
 .table-of-contents {
-  font-size: 0.86rem;
+  font-size: 13px;
   border-left: none;
   padding: 0;
   margin: 0;
@@ -313,11 +323,12 @@ body {
   display: block;
   padding: 0.28rem 0 0.28rem var(--mythos-toc-marker-gutter);
   line-height: 1.5;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .table-of-contents__link:hover {
-  color: var(--foreground);
+  color: var(--text);
 }
 
 /* h3 entries. The mock's page has h3 sections but its TOC lists only h2s;
@@ -359,10 +370,11 @@ body {
    `top: 50%` centred it on the box and dropped it into the gap between lines
    two and three. */
 .table-of-contents__link--active {
-  color: var(--primary);
+  color: var(--text);
+  font-weight: 700;
   background-image: radial-gradient(
     circle at 2.5px 2.5px,
-    var(--primary) 0 2.5px,
+    var(--accent) 0 2.5px,
     transparent 2.5px
   );
   background-repeat: no-repeat;
@@ -376,13 +388,13 @@ body {
 
 .breadcrumbs__item--active .breadcrumbs__link {
   background: transparent;
-  color: var(--foreground);
+  color: var(--text);
   font-weight: 500;
 }
 
 .breadcrumbs__link {
   font-size: 0.8rem;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   background: transparent;
   padding: 0.15rem 0.3rem;
 }
@@ -407,38 +419,61 @@ body {
 .markdown > header > h1,
 .markdown > h1:first-of-type {
   font-weight: 700;
-  letter-spacing: -0.025em;
-  margin-bottom: 0.5rem;
+  line-height: 46px;
+  margin-bottom: 0.75rem;
 }
 
 .markdown > h2 {
   margin-top: 3rem;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 35px;
   padding-top: 0;
   border-top: none;
 }
 
 .markdown > h3 {
   margin-top: 2rem;
-  letter-spacing: -0.01em;
 }
 
 .markdown table {
   display: table;
   width: 100%;
-  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
   overflow: hidden;
-  border: 1px solid var(--border);
+  font-size: 14px;
 }
 
 .markdown table thead tr {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.markdown table tr,
+.markdown table tr:nth-child(2n) {
+  background: transparent;
+  border: none;
 }
 
 .markdown table th,
 .markdown table td {
   border: none;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  color: var(--text-secondary);
+}
+
+.markdown table th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.markdown table tbody tr:last-child td {
+  border-bottom: none;
 }

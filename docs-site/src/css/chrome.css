@@ -30,16 +30,6 @@ html:root {
   flex: 0 1 auto;
 }
 
-.mythos-navbar__eyebrow {
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  white-space: nowrap;
-  margin-left: -0.35rem;
-}
-
 .mythos-navbar__center {
   display: flex;
   justify-content: center;
@@ -56,40 +46,48 @@ html:root {
   height: 1.35rem;
 }
 
+/* One wordmark for both themes, recoloured in dark like the product's logo
+   (design system --logo-filter). */
+[data-theme='dark'] .navbar__logo img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 /* The search plugin renders a plain input; the Figma wants a full-width pill
    with a leading magnifier and a trailing shortcut chip. */
 .mythos-navbar__center .navbar__search {
   width: 100%;
+  margin-left: 0;
   padding-left: 0;
 }
 
-.mythos-navbar__center .navbar__search-input {
+/* Doubled class: Infima's own `.navbar__search-input { width: 12.5rem }` must
+   never win, whatever order the dev server injects the sheets in. */
+.mythos-navbar.mythos-navbar .mythos-navbar__center .navbar__search-input {
   width: 100%;
-  height: 34px;
-  background-color: var(--secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-size: 0.83rem;
-  color: var(--foreground);
+  height: 38px;
+  background-color: var(--surface);
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--radius-control);
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
   padding-left: 2.1rem;
 }
 
 .mythos-navbar__center .navbar__search-input::placeholder {
-  color: var(--muted-foreground);
+  color: var(--placeholder);
 }
 
-.mythos-navbar__center .navbar__search-input:focus {
-  outline: none;
-  border-color: var(--ring);
+.mythos-navbar__center .navbar__search-input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 @media (max-width: 996px) {
   .mythos-navbar {
     grid-template-columns: auto 1fr auto;
-  }
-
-  .mythos-navbar__eyebrow {
-    display: none;
   }
 }
 
@@ -143,7 +141,7 @@ html:root {
   max-height: calc(100vh - var(--mythos-navbar-height) - 4rem);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: var(--line) transparent;
 }
 
 /* Indented by the marker gutter so the label lines up with the entry labels
@@ -151,11 +149,12 @@ html:root {
    the same offset as their own padding (see custom.css); this heading sits
    outside Docusaurus's TOC wrapper, so it has to be given the offset here. */
 .mythos-toc-heading {
-  font-size: 0.66rem;
+  font-size: 11px;
+  line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   margin-bottom: 0.8rem;
   padding-left: var(--mythos-toc-marker-gutter);
 }
@@ -204,7 +203,7 @@ html:root {
 
 .markdown > h1:first-of-type + p {
   order: 1;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   font-size: 1.02rem;
 }
 
@@ -214,7 +213,7 @@ html:root {
   align-items: center;
   gap: 1rem;
   font-size: 0.76rem;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   margin-bottom: 2.5rem;
 }
 
@@ -227,11 +226,11 @@ html:root {
   padding: 0;
   cursor: pointer;
   font: inherit;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
 }
 
 .mythos-doc-meta__copy:hover {
-  color: var(--primary);
+  color: var(--text);
 }
 
 /* The same timestamp now appears under the title, so Docusaurus's footer
@@ -244,37 +243,44 @@ html:root {
    Code blocks
 --------------------------------------------------------------------------- */
 
-.mythos-code {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: none;
+.mythos-code.theme-code-block {
+  /* Beats the Prism theme's inline background so the panel follows the tokens. */
+  --prism-background-color: var(--code-bg) !important;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--code-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
 }
 
 .mythos-code__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
-  border-bottom: 1px solid var(--border);
-  min-height: 2.4rem;
+  padding: 8px 8px 8px 14px;
+  border-bottom: 1px solid var(--code-rule);
+  min-height: 2.75rem;
 }
 
+/* Design system CodeBlock label: the eyebrow style. */
 .mythos-code__lang {
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.7rem;
-  letter-spacing: 0.02em;
-  color: var(--muted-foreground);
+  font-family: var(--font-head);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--code-label);
   background: transparent;
   border: none;
+  box-shadow: none;
   padding: 0;
 }
 
 /* Docusaurus hides the copy/wrap buttons until hover and floats them over the
    code. In the header they are always visible, so the positioning is undone.
    Targets the stable `mythos-code__buttons` class forwarded by the swizzled
-   Buttons component rather than a brittle `[class*="buttonGroup"]` substring
-   match on the hashed CSS-module class. */
+   Buttons component rather than the hashed CSS-module class. */
 .mythos-code__header .mythos-code__buttons {
   position: static;
   opacity: 1;
@@ -282,104 +288,91 @@ html:root {
   gap: 0.25rem;
 }
 
-/* The stock buttons start at opacity 0 and only fade in on code-block hover.
-   In a persistent header that reads as a missing control, so they are pinned
-   visible. */
 .mythos-code__header .mythos-code__buttons button {
-  background: transparent;
+  height: 28px;
+  gap: 0.35rem;
+  padding: 0 10px;
+  background: var(--code-copy-bg);
   border: none;
-  color: var(--muted-foreground);
   border-radius: var(--radius-sm);
-  padding: 0.25rem 0.5rem;
+  color: var(--code-copy-fg);
+  font-family: var(--font-head);
+  font-weight: 700;
   opacity: 1;
 }
 
 .mythos-code__header .mythos-code__buttons button:hover {
-  background: var(--accent);
-  color: var(--foreground);
-}
-
-.mythos-code__header .mythos-code__buttons button {
-  gap: 0.35rem;
+  background: var(--neutral-line);
 }
 
 .mythos-code__copy-label {
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1;
 }
 
 .mythos-code pre {
   background: transparent !important;
-  font-size: 0.82rem;
+  font-size: 13px;
+  line-height: 22px;
 }
 
 /* ---------------------------------------------------------------------------
-   Admonitions — solid saturated fill, leading icon, no label bar
+   Admonitions: quiet panel, status-coloured icon, text stays ink
    ---------------------------------------------------------------------------
-   Both Figma frames (9526-996 and 9852-9287) render these as fully opaque
-   colour banners with white text, not tinted surfaces. An earlier pass here
-   used a 9%-opacity tint with a matching border, which reads as a different,
-   quieter component — corrected to match what the mock actually shows.
+   The design system pairs status colour with a word or icon and never fills a
+   block with it. Callouts are a surface-subtle panel with a 1px line ring;
+   the type shows in the icon colour (and a visually-hidden title for AT).
 --------------------------------------------------------------------------- */
 
 .mythos-admonition {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.7rem;
+  gap: 0.75rem;
   align-items: start;
-  padding: 1rem 1.2rem;
+  padding: 14px 16px;
   border-radius: var(--radius-lg);
   border: none;
-  font-size: 0.9rem;
+  background: var(--surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
   margin-bottom: 1.5rem;
-  color: oklch(0.99 0 0);
 }
 
 .mythos-admonition__body > :last-child {
   margin-bottom: 0;
 }
 
-.mythos-admonition__title {
-  font-weight: 600;
-  margin-bottom: 0.2rem;
+.mythos-admonition__body p,
+.mythos-admonition__body li {
+  font-size: 14px;
+  line-height: 24px;
 }
 
 .mythos-admonition__icon {
   display: flex;
-  padding-top: 0.1rem;
-  color: oklch(0.99 0 0);
-  opacity: 0.92;
+  padding-top: 0.2rem;
+  color: var(--info-dot);
 }
 
-/* Fill colours are chosen for solid-white-text contrast (WCAG AA, >= 4.5:1
-   at this font size) rather than lifted directly from the mock's swatch —
-   the mock's own amber in particular reads under ~3:1 against white. */
-.alert--info,
-.alert--secondary {
-  background-color: oklch(0.5 0.17 258);
+.alert--warning .mythos-admonition__icon {
+  color: var(--warning);
 }
 
-.alert--warning {
-  background-color: oklch(0.52 0.16 55);
+.alert--success .mythos-admonition__icon {
+  color: var(--success);
 }
 
-.alert--success {
-  background-color: oklch(0.48 0.13 155);
+.alert--danger .mythos-admonition__icon {
+  color: var(--danger);
 }
 
 .alert--danger {
-  background-color: oklch(0.5 0.2 25);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 40%, transparent);
 }
 
 .mythos-admonition a {
-  color: inherit;
-  text-decoration-color: oklch(0.99 0 0 / 55%);
-  font-weight: 600;
-}
-
-.mythos-admonition code {
-  background-color: oklch(0 0 0 / 22%);
-  color: inherit;
+  color: var(--selected-icon);
+  font-weight: 700;
 }
 
 /* ---------------------------------------------------------------------------
@@ -392,7 +385,7 @@ html:root {
   gap: 1rem;
   margin-top: 3.5rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 }
 
 .mythos-paginator__link,
@@ -405,13 +398,16 @@ html:root {
   flex-direction: column;
   gap: 0.3rem;
   padding: 0.9rem 1.1rem;
-  background: var(--card);
-  border-color: var(--border);
-  transition: border-color 120ms ease;
+  background: var(--surface);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 
 .mythos-paginator__link:hover .mythos-paginator__card {
-  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--selected-line);
+  background: var(--selected);
 }
 
 .mythos-paginator__label {
@@ -419,13 +415,13 @@ html:root {
   align-items: center;
   gap: 0.3rem;
   font-size: 0.72rem;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
 }
 
 .mythos-paginator__title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .mythos-paginator__link--next .mythos-paginator__card {
@@ -439,26 +435,27 @@ html:root {
 --------------------------------------------------------------------------- */
 
 .footer--dark {
-  --ifm-footer-background-color: var(--sidebar);
-  --ifm-footer-color: var(--muted-foreground);
-  --ifm-footer-link-color: var(--muted-foreground);
-  --ifm-footer-title-color: var(--foreground);
-  border-top: 1px solid var(--sidebar-border);
+  --ifm-footer-background-color: var(--surface-subtle);
+  --ifm-footer-color: var(--text-muted);
+  --ifm-footer-link-color: var(--text-muted);
+  --ifm-footer-title-color: var(--text);
+  border-top: 1px solid var(--line);
 }
 
 .footer__link-item:hover {
-  color: var(--primary);
+  color: var(--text);
 }
 
 .footer__title {
-  font-size: 0.72rem;
-  letter-spacing: 0.09em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
 }
 
 .footer__copyright {
   font-size: 0.8rem;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
 }
 
 /* Sidebar category label needs to align its icon with the text baseline.
@@ -473,4 +470,19 @@ html:root {
 .mythos-category-label svg {
   flex: none;
   opacity: 0.85;
+}
+
+/* Mobile "On this page" toggle: a quiet panel, not the selected tint. */
+.theme-doc-toc-mobile {
+  background: var(--surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--radius-control);
+}
+
+@media (max-width: 996px) {
+  .markdown > header > h1,
+  .markdown > h1:first-of-type {
+    font-size: 32px;
+    line-height: 38px;
+  }
 }
